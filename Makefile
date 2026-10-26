@@ -140,7 +140,7 @@ ifneq ($(MACHINE_POE_CHIP),)
 ifndef NO_POE
 POE_ENABLED := 1
 POE_STOCK_FW := stock_fw/$(MACHINE).bin
-POE_FW_SRC := $(POE_FW_DIR)/poe_fw_$(MACHINE_POE_CHIP).c
+POE_FW_SRC := $(POE_FW_DIR)/poe_fw_$(MACHINE_POE_CHIP)_$(MACHINE).c
 
 # Driver source list per controller. A value without an entry fails the build
 # rather than silently producing a firmware without PoE support.
