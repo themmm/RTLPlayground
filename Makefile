@@ -123,6 +123,17 @@ ifneq ($(strip $(MACHINE_SRC)),)
 MACHINE_POE_CHIP := $(shell sed -n 's/^$Hdefine MACHINE_POE_CHIP //p' $(MACHINE_SRC) 2>/dev/null | head -n 1)
 endif
 
+# A PCB variant that includes its base PCB source (the PoE variants) has the
+# base's custom init, which the check above does not see in the variant.
+ifneq ($(strip $(MACHINE_SRC)),)
+MACHINE_BASE_SRC := $(shell sed -n 's/^$Hinclude "\(.*\.c\)"/machine\/pcb\/\1/p' $(MACHINE_SRC) 2>/dev/null | head -n 1)
+ifneq ($(MACHINE_BASE_SRC),)
+ifneq ($(shell grep -q 'MACHINE_CUSTOM_INIT' $(MACHINE_BASE_SRC) 2>/dev/null && echo yes),)
+	MACHINE_INIT_SRC :=
+endif
+endif
+endif
+
 POE_FW_DIR := poe/firmware
 ifneq ($(MACHINE_POE_CHIP),)
 	MACHINE_CC_FLAGS += -DMACHINE_POE_CHIP=$(MACHINE_POE_CHIP)
